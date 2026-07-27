@@ -226,5 +226,5 @@ By comparing multiple attribution models and reconstructing complete customer jo
 
 | Resource | Description |
 |----------|-------------|
-| [`attribution models.sql`](./sql/attribution%20models.sql) | Complete SQL implementation of the attribution models and customer journey analysis. |
+| [`attribution models.sql`](./attribution%20models.sql) | Complete SQL implementation of the attribution models and customer journey analysis. |
 | `README.md` | Project documentation, methodology, business insights, and recommendations. |
