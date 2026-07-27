@@ -217,22 +217,6 @@ By comparing multiple attribution models and reconstructing complete customer jo
 
 ---
 
----
-## Sample Outputs
-
-The SQL scripts generate the attribution tables used throughout the analysis.
-
-### First-Touch Attribution
-![First-Touch Attribution](./images/first_touch.png)
-
-### Last-Touch Attribution
-![Last-Touch Attribution](./images/last_touch.png)
-
-### Linear Attribution
-![Linear Attribution](./images/linear.png)
-
-### Position-Based Attribution
-![Position-Based Attribution](./images/position_based.png)
 
 ### Customer Journey Analysis
 ![Customer Journey Analysis](./images/path_analysis.png)
@@ -242,5 +226,5 @@ The SQL scripts generate the attribution tables used throughout the analysis.
 
 | Resource | Description |
 |----------|-------------|
-| [`sql/`](./sql) | SQL scripts used to build the attribution models and customer journey analysis. |
+| [`attribution models.sql`](./sql/attribution%20models.sql) | Complete SQL implementation of the attribution models and customer journey analysis. |
 | `README.md` | Project documentation, methodology, business insights, and recommendations. |
