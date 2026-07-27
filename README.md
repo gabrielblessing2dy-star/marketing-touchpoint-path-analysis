@@ -217,11 +217,6 @@ By comparing multiple attribution models and reconstructing complete customer jo
 
 ---
 
-
-### Customer Journey Analysis
-![Customer Journey Analysis](./images/path_analysis.png)
----
-
 ## Project Resources
 
 | Resource | Description |
