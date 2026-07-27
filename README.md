@@ -1,16 +1,26 @@
-# Marketing Attribution Modeling & Customer Journey Analysis
+# Multi-Touch Marketing Attribution & Customer Journey Analysis
 
-> Built multiple marketing attribution models in **Google BigQuery SQL** to compare how different attribution methods distribute revenue across customer journeys and demonstrate how attribution methodology influences marketing decisions.
+> Built multiple marketing attribution models in **Google BigQuery SQL** to compare how different attribution methods distribute revenue across customer journeys and demonstrate how attribution methodology influences marketing investment decisions.
 
 ---
 
 ## Project Overview
 
-Marketing teams often evaluate channel performance using **Last-Touch Attribution**, where the final interaction before a purchase receives all of the conversion credit. While simple to implement, this approach often overlooks the channels that first introduced and nurtured customers throughout their buying journey.
+Marketing teams often rely on **Last-Touch Attribution** to evaluate channel performance. While simple to implement, this approach assigns all conversion credit to the final interaction before purchase, often overlooking the channels that introduced and influenced customers throughout their buying journey.
 
 This project builds multiple attribution models from scratch using **Google BigQuery SQL** to compare how revenue is distributed under different attribution methodologies. In addition to attribution modeling, the project reconstructs customer journeys to identify common conversion paths and understand how marketing channels work together before a purchase.
 
-The goal is to provide a more complete view of marketing performance and demonstrate why relying on a single attribution model can lead to biased budget allocation decisions.
+The goal is to provide a more complete view of marketing performance and demonstrate why relying on a single attribution model can lead to biased marketing decisions.
+
+---
+
+## Tech Stack
+
+- SQL
+- Google BigQuery
+- Universal Analytics Sample Dataset
+- Marketing Attribution
+- Customer Journey Analysis
 
 ---
 
@@ -20,6 +30,7 @@ The goal is to provide a more complete view of marketing performance and demonst
 - Google BigQuery
 - Marketing Attribution
 - Customer Journey Analysis
+- Multi-Touch Attribution
 - Path Analysis
 - Data Modeling
 - Window Functions
@@ -68,7 +79,7 @@ Although Universal Analytics uses a different export schema, the project still r
 - Window functions
 - Multi-stage SQL transformations
 
-This decision was made to improve **data quality**, not to simplify the implementation. The attribution methodology developed in this project can be applied to production GA4 exports where complete channel data is available.
+This decision was made to improve **data quality**, not to simplify the implementation. The attribution methodology developed in this project can be applied directly to production GA4 exports where complete channel data is available.
 
 ---
 
@@ -81,7 +92,7 @@ The project implements four attribution models entirely in SQL.
 | **First-Touch** | Assigns 100% of conversion credit to the customer's first interaction. |
 | **Last-Touch** | Assigns 100% of conversion credit to the final interaction before purchase. |
 | **Linear** | Distributes conversion credit equally across every touchpoint in the customer journey. |
-| **Position-Based (U-Shaped)** | Gives the greatest credit to the first and last interactions while sharing the remaining credit across middle touchpoints. |
+| **Position-Based (U-Shaped)** | Gives the greatest credit to the first and last interactions while distributing the remaining credit across middle touchpoints. |
 
 ---
 
@@ -94,9 +105,10 @@ The workflow included:
 - Extracting and preparing session-level analytics data.
 - Reconstructing complete customer journeys.
 - Ordering touchpoints chronologically.
-- Building multiple attribution models using SQL window functions.
+- Building First-Touch, Last-Touch, Linear, and Position-Based attribution models.
 - Comparing revenue allocation across attribution methods.
 - Performing customer path analysis to identify common conversion journeys.
+- Validating attribution totals to ensure revenue consistency across all models.
 
 ---
 
@@ -104,45 +116,56 @@ The workflow included:
 
 ### Direct Traffic Is Not Always the True Acquisition Channel
 
-Although **Direct** generated the highest number of standalone conversions (**1,430 conversions worth ₦260,086.13**), customer journey analysis shows that many of these users first discovered the website through **Organic Search** before returning directly.
+Although **Direct** generated the highest number of standalone conversions (**1,430 conversions worth $260,086.13**), customer journey analysis shows that many of these users first discovered the website through another channel before returning directly.
 
-For example, **Organic Search → Direct** was the **4th most common conversion path**, generating **75 conversions worth ₦11,914.85**.
+For example, **Organic Search → Direct** was the **4th most common conversion path**, generating **75 conversions worth $11,914.85**. A similar pattern appears with **Referral → Direct** (10 conversions worth $2,020.56), reinforcing that Direct often represents returning visitors rather than first-time customer acquisition.
 
-This explains why Direct receives less credit under the **First-Touch** model (**₦284,889.30**) than under the **Linear** model (**₦300,949.65**). First-Touch correctly attributes part of the revenue to the channel that originally acquired the customer.
+This explains why Direct receives less revenue under **First-Touch Attribution** (**$284,889.30**) than under the **Linear** model (**$300,949.65**), where credit is shared across every interaction.
 
 ---
 
 ### Organic Search Drives Customer Acquisition
 
-Organic Search receives its highest revenue allocation under **First-Touch Attribution** (**₦66,175.59**) and its lowest under the **Linear** model (**₦47,338.25**), a difference of approximately **40%**.
+Organic Search receives its highest revenue allocation under **First-Touch Attribution** (**$66,175.59**) and its lowest under the **Linear** model (**$47,338.25**), a difference of approximately **40%**.
 
-Combined with the customer journey analysis, this indicates that Organic Search primarily introduces new customers into the funnel rather than closing conversions.
+Customer journey analysis also shows Organic Search repeatedly appearing as the first interaction in multi-touch conversion paths, including:
 
-Evaluating SEO performance using only Last-Touch Attribution would underestimate its contribution to customer acquisition.
+- `Organic Search → Direct`
+- `Organic Search → Direct → Organic Search`
+
+These findings suggest Organic Search primarily introduces customers into the conversion funnel rather than closing sales.
 
 ---
 
 ### Paid Search Primarily Re-engages Existing Customers
 
-Paid Search receives its lowest revenue allocation under **First-Touch Attribution** (**₦3,119.87**) and its highest under **Last-Touch Attribution** (**₦5,449.40**), an increase of approximately **75%**.
+Paid Search receives its lowest revenue allocation under **First-Touch Attribution** (**$3,119.87**) and its highest under **Last-Touch Attribution** (**$5,449.40**), an increase of approximately **75%**.
 
-Customer journey analysis shows that Paid Search rarely appears as a standalone conversion path. Instead, it frequently appears in the middle or final stages of longer journeys, suggesting it plays a stronger role in re-engaging customers than introducing new ones.
+Path analysis shows Paid Search rarely converts customers on its own. Instead, it frequently appears in the middle or final stages of longer customer journeys.
+
+Examples include:
+
+- `Direct → Paid Search`
+- `Paid Search → Referral → Paid Search`
+- `Paid Search → Organic Search → Paid Search`
+
+This pattern suggests Paid Search is more effective at re-engaging existing prospects than acquiring new customers.
 
 ---
 
 ### "Other / Unassigned" Requires Better Classification
 
-The **Other / Unassigned** channel shows the largest variation across attribution models, ranging from **₦4,760.48** under First-Touch to **₦13,721.07** under Last-Touch.
+The **Other / Unassigned** category shows the largest variation across attribution models, ranging from **$4,760.48** under First-Touch Attribution to **$13,721.07** under Last-Touch Attribution.
 
-This suggests the category combines multiple traffic sources with different customer behaviors. Breaking these sources into clearly defined channels would improve attribution accuracy and reporting.
+This suggests the category combines multiple traffic sources with different customer behaviors. Breaking these traffic sources into meaningful marketing channels would improve attribution accuracy and reporting.
 
 ---
 
-### Attribution Models Redistribute Revenue Differently
+### Attribution Models Redistribute Revenue, Not Total Revenue
 
-Across all four attribution models, total attributed revenue remained exactly **₦372,584.45**.
+Across all four attribution models, total attributed revenue remained exactly **$372,584.45**.
 
-This confirms the SQL pipeline correctly redistributes the same revenue pool across marketing channels without introducing duplicate or missing revenue, validating the accuracy of the attribution models.
+This confirms that the SQL pipeline correctly redistributes the same revenue pool across marketing channels without introducing duplicate or missing revenue, validating the integrity of the attribution logic.
 
 ---
 
@@ -150,17 +173,17 @@ This confirms the SQL pipeline correctly redistributes the same revenue pool acr
 
 ### Evaluate Paid Search Beyond Last-Touch
 
-Avoid measuring Paid Search performance using Last-Touch Attribution alone.
+Avoid evaluating Paid Search using Last-Touch Attribution alone.
 
-Compare First-Touch, Linear, and Position-Based models alongside Last-Touch to better understand whether Paid Search is generating new demand or primarily helping existing prospects convert.
+Compare First-Touch, Linear, and Position-Based attribution models alongside Last-Touch to understand whether Paid Search is generating new customers or primarily helping existing prospects convert.
 
 ---
 
 ### Measure SEO Using Acquisition-Focused Attribution
 
-Evaluate Organic Search using **First-Touch** or **Position-Based Attribution** rather than relying solely on Last-Touch reporting.
+Evaluate Organic Search using **First-Touch** or **Position-Based Attribution** instead of relying solely on Last-Touch reporting.
 
-These models better capture SEO's contribution to customer acquisition and reduce the risk of underinvesting in top-of-funnel marketing.
+These models better capture SEO's contribution to customer acquisition and reduce the risk of underinvesting in top-of-funnel marketing activities.
 
 ---
 
@@ -168,15 +191,15 @@ These models better capture SEO's contribution to customer acquisition and reduc
 
 Review and classify traffic currently grouped under **Other / Unassigned** into meaningful marketing channels before making budget decisions.
 
-A more granular classification will improve attribution accuracy and provide clearer insights into channel performance.
+A more granular channel classification will improve attribution accuracy and produce more reliable marketing insights.
 
 ---
 
-### Use Multi-Touch Attribution for Executive Reporting
+### Adopt Multi-Touch Attribution for Reporting
 
-Rather than relying exclusively on Last-Touch Attribution, adopt a **Position-Based (U-Shaped)** or blended attribution model for performance reporting.
+Rather than relying exclusively on Last-Touch Attribution, adopt a **Position-Based (U-Shaped)** or blended attribution model as the primary reporting framework.
 
-These approaches provide a more balanced view by recognizing both the channels that acquire customers and those that help close conversions, leading to more informed marketing investment decisions.
+Recognizing both acquisition and conversion channels provides a more balanced understanding of marketing performance and supports better budget allocation decisions.
 
 ---
 
@@ -184,25 +207,40 @@ These approaches provide a more balanced view by recognizing both the channels t
 
 This project demonstrates how attribution methodology directly influences the way marketing performance is measured.
 
-By comparing multiple attribution models and reconstructing complete customer journeys, the analysis helps marketing teams:
+By comparing multiple attribution models and reconstructing complete customer journeys, the analysis enables marketing teams to:
 
-- Understand which channels generate awareness.
-- Identify channels that assist conversions.
+- Identify channels that drive customer acquisition.
 - Distinguish acquisition channels from conversion channels.
+- Understand how different attribution models influence reported channel performance.
 - Make more informed marketing budget allocation decisions.
-- Improve attribution reporting using a multi-touch approach.
+- Move beyond single-touch reporting to a more balanced view of marketing effectiveness.
 
 ---
 
-## Repository Structure
+---
+## Sample Outputs
 
-```text
-├── sql/
-│   ├── attribution_models.sql
-│   ├── customer_path_analysis.sql
-│   └── validation_queries.sql
-│
-├── images/
-│
-└── README.md
-```
+The SQL scripts generate the attribution tables used throughout the analysis.
+
+### First-Touch Attribution
+![First-Touch Attribution](./images/first_touch.png)
+
+### Last-Touch Attribution
+![Last-Touch Attribution](./images/last_touch.png)
+
+### Linear Attribution
+![Linear Attribution](./images/linear.png)
+
+### Position-Based Attribution
+![Position-Based Attribution](./images/position_based.png)
+
+### Customer Journey Analysis
+![Customer Journey Analysis](./images/path_analysis.png)
+---
+
+## Project Resources
+
+| Resource | Description |
+|----------|-------------|
+| [`sql/`](./sql) | SQL scripts used to build the attribution models and customer journey analysis. |
+| `README.md` | Project documentation, methodology, business insights, and recommendations. |
